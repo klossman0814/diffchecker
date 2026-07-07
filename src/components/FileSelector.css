@@ -1,0 +1,78 @@
+.file-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.file-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.file-input-hidden {
+  display: none;
+}
+
+.file-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file-button {
+    transition: none;
+  }
+}
+
+.file-button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.file-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.file-selector.has-file .file-button {
+  border-style: solid;
+  border-color: var(--color-border);
+}
+
+.file-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.file-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+  flex: 1;
+  min-width: 0;
+}
+
+.file-size {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.file-placeholder {
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,136 @@
+.diff-viewer-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* ---------- Summary bar ---------- */
+
+.diff-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.82rem;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.diff-summary-total {
+  color: var(--color-text-secondary);
+}
+
+.diff-summary-added {
+  color: var(--color-added);
+  font-weight: 600;
+}
+
+.diff-summary-removed {
+  color: var(--color-removed);
+  font-weight: 600;
+}
+
+/* ---------- Viewport ---------- */
+
+.diff-viewport {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  position: relative;
+  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'JetBrains Mono',
+    'Consolas', 'Monaco', monospace;
+  font-size: 13px;
+  line-height: 24px;
+}
+
+.diff-scroll-sheet {
+  position: relative;
+  pointer-events: none;
+}
+
+.diff-lines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: auto;
+}
+
+/* ---------- Row ---------- */
+
+.diff-row {
+  display: flex;
+  align-items: stretch;
+  height: 24px;
+  min-height: 24px;
+  white-space: pre;
+}
+
+.diff-row--unchanged {
+  background: transparent;
+}
+
+.diff-row--added {
+  background: var(--color-added-bg);
+}
+
+.diff-row--removed {
+  background: var(--color-removed-bg);
+}
+
+/* Line numbers */
+
+.diff-row-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 52px;
+  padding: 0 8px;
+  color: var(--color-line-num);
+  font-size: 12px;
+  user-select: none;
+  border-right: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.diff-row-num--old {
+  border-right: none;
+}
+
+.diff-row-num--new {
+  border-left: 1px solid var(--color-border);
+}
+
+/* Change marker (+/-/space) */
+
+.diff-row-marker {
+  display: inline-flex;
+  align-items: center;
+  width: 18px;
+  padding: 0 4px;
+  flex-shrink: 0;
+  font-weight: 700;
+  user-select: none;
+}
+
+.diff-row--added .diff-row-marker {
+  color: var(--color-added);
+}
+
+.diff-row--removed .diff-row-marker {
+  color: var(--color-removed);
+}
+
+/* Content */
+
+.diff-row-content {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

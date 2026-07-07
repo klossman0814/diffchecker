@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+.git
+*.local
+.DS_Store
+*.log
+.gitignore
+.oxlintrc.json
+README.md
